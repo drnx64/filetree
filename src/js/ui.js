@@ -241,7 +241,7 @@ const UIController = {
       const myColorClass = `depth-${myColorIndex}`;
 
       // 1. Generate the node line
-      output += this.generateNodeHtml(node, prefixData, isActuallyLast, isRoot, myColorClass, searchTerm);
+      output += this.generateNodeHtml(node, prefixData, isActuallyLast, isRoot, myColorClass, searchTerm, dropTargetId);
       
       // 2. Handle Drag/Drop Ghost
       if (node.id === dropTargetId && draggingNode) {
@@ -270,9 +270,10 @@ const UIController = {
     return output;
   },
 
-  generateNodeHtml(node, prefixData, isActuallyLast, isRoot, colorClass, searchTerm) {
+  generateNodeHtml(node, prefixData, isActuallyLast, isRoot, colorClass, searchTerm, dropTargetId = null) {
     const highlightClass = this.activeNodeId === node.id ? 'highlight' : '';
     const draggingClass = this.dragNodeId === node.id ? 'dragging' : '';
+    const dropTargetClass = dropTargetId === node.id ? 'drop-target' : '';
     const rootClass = isRoot ? 'root-node' : '';
     
     let labelDisplay = this.escapeHtml(node.label);
@@ -286,7 +287,7 @@ const UIController = {
     // Connector: Belongs to the current node
     const connector = isRoot ? '' : (isActuallyLast ? '└─ ' : '├─ ');
 
-    let output = `<span class="branch-wrap">${prefixHtml}<span class="branch ${colorClass}">${connector}</span></span><span class="${rootClass} ${highlightClass} ${draggingClass} ${colorClass} node-text" data-id="${node.id}" draggable="true">${labelDisplay}</span>\n`;
+    let output = `<span class="branch-wrap">${prefixHtml}<span class="branch ${colorClass}">${connector}</span></span><span class="${rootClass} ${highlightClass} ${draggingClass} ${dropTargetClass} ${colorClass} node-text" data-id="${node.id}" draggable="true">${labelDisplay}</span>\n`;
 
     if (node.meaning) {
       const meaningConnector = isRoot ? '' : `<span class="branch ${colorClass}">${isActuallyLast ? '   ' : '│  '}</span>`;
@@ -361,15 +362,8 @@ const UIController = {
       return result;
     };
 
-    // Calculate PDF dimensions
-    let maxLineChars = 0;
-    lines.forEach(line => {
-      const temp = document.createElement('div');
-      temp.innerHTML = line;
-      maxLineChars = Math.max(maxLineChars, cleanText(temp.textContent).length);
-    });
-
-    const pdfWidth = (maxLineChars * charWidth) + (padding * 2);
+    // Calculate PDF dimensions (Fixed width, dynamic height)
+    const pdfWidth = 1200; 
     const pdfHeight = (lines.length * lineHeight) + (padding * 2);
 
     const pdf = new jsPDF({
