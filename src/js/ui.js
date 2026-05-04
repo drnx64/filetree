@@ -410,32 +410,38 @@ const UIController = {
     pdf.setProperties({ title: rootLabel, author: 'Gemini FileTree' });
     
     // Background
-    pdf.setFillColor(10, 10, 10); // Dark background for exported PDF too? 
-    // Actually user said "colors not good", maybe they want a white background for PDF?
-    // Let's go with a very dark grey to match the UI, it's more "pro".
+    pdf.setFillColor(10, 10, 10); 
     pdf.rect(0, 0, pdfWidth, Math.max(841.89, pdfHeight), 'F');
     
-    pdf.setFont("courier", "bold");
-    pdf.setFontSize(fontSize);
-
     let currentY = padding + fontSize;
 
     processedLines.forEach(line => {
       const nodeColor = colorMap[line.colorClass] || [100, 100, 100];
       const textX = padding + (line.prefix.length * charWidth);
 
-      // 1. Draw Prefix (ASCII Tree) - now with muted node color
-      pdf.setTextColor(60, 60, 60); 
+      // 1. Draw Prefix (ASCII Tree) - use courier for alignment
+      pdf.setFont("courier", "bold");
+      pdf.setFontSize(fontSize);
+      pdf.setTextColor(nodeColor[0], nodeColor[1], nodeColor[2]);
+      pdf.setAlpha(0.4); // Muted prefix
       pdf.text(line.prefix, padding, currentY);
+      pdf.setAlpha(1);
 
-      // 2. Draw Label
+      // 2. Draw Label - use helvetica (sans-serif) for "Outfit" feel
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(fontSize + 1); // Sans-serif can be slightly larger
       pdf.setTextColor(nodeColor[0], nodeColor[1], nodeColor[2]);
       pdf.text(line.labelLines[0], textX, currentY);
 
       for (let i = 1; i < line.labelLines.length; i++) {
         currentY += lineHeight;
-        pdf.setTextColor(60, 60, 60);
+        pdf.setFont("courier", "bold");
+        pdf.setTextColor(nodeColor[0], nodeColor[1], nodeColor[2]);
+        pdf.setAlpha(0.4);
         pdf.text(line.wrapPrefix, padding, currentY);
+        pdf.setAlpha(1);
+        
+        pdf.setFont("helvetica", "bold");
         pdf.setTextColor(nodeColor[0], nodeColor[1], nodeColor[2]);
         pdf.text(line.labelLines[i], textX, currentY);
       }
@@ -444,9 +450,14 @@ const UIController = {
       if (line.meaningLines.length > 0) {
         line.meaningLines.forEach(mLine => {
           currentY += lineHeight;
-          pdf.setTextColor(60, 60, 60);
+          pdf.setFont("courier", "bold");
+          pdf.setAlpha(0.2);
           pdf.text(line.wrapPrefix, padding, currentY);
-          pdf.setTextColor(80, 80, 80); // Muted grey for meaning
+          pdf.setAlpha(1);
+          
+          pdf.setFont("helvetica", "normal");
+          pdf.setFontSize(fontSize - 1);
+          pdf.setTextColor(100, 100, 100); // Muted grey for meaning
           pdf.text(mLine, textX, currentY);
         });
       }
