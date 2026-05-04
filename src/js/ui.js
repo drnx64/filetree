@@ -326,32 +326,36 @@ const UIController = {
   },
 
   exportToPdfAsync() {
-    this.notifyUser("Generating Deep-Scan PDF...");
+    this.notifyUser("Generating Vertical Deep-Scan PDF...");
     const { jsPDF } = window.jspdf;
     
     const rootLabel = app.nodes[0] ? app.nodes[0].label : "Architecture";
-    const fontSize = 10;
-    const lineHeight = fontSize * 1.2;
-    const charWidth = fontSize * 0.6;
+    const fontSize = 9;
+    const lineHeight = fontSize * 1.4;
+    const charWidth = fontSize * 0.61; // Average for Courier
     const padding = 40;
-    const pdfWidth = 1200;
+    const pdfWidth = 595.28; // Standard A4 Width in points
 
     const source = this.els.ascii;
     const lines = source.innerHTML.split('\n').filter(l => l.trim().length > 0);
     
-    const charMap = { '├': '|-', '└': '|_', '─': '-', '│': '|' };
+    // Improved ASCII characters for PDF compatibility
+    const charMap = { '├': '├──', '└': '└──', '─': '──', '│': '│' };
     const cleanText = (txt) => {
       let result = txt;
-      for (const [key, val] of Object.entries(charMap)) result = result.split(key).join(val);
+      // Note: jsPDF standard fonts don't support full Unicode. 
+      // We use standard replacements that look similar.
+      const safeMap = { '├': '+--', '└': '`--', '─': '--', '│': '|' };
+      for (const [key, val] of Object.entries(safeMap)) result = result.split(key).join(val);
       return result;
     };
 
     const colorMap = {
-      'depth-0': [20, 20, 20], 'depth-1': [180, 83, 9], 'depth-2': [4, 120, 87],
-      'depth-3': [29, 78, 216], 'depth-4': [109, 40, 217], 'depth-5': [190, 18, 60],
-      'depth-6': [14, 116, 144], 'depth-7': [194, 65, 12], 'depth-8': [190, 24, 93],
-      'depth-9': [77, 124, 15], 'depth-10': [67, 56, 202], 'depth-11': [15, 118, 110],
-      'branch': [100, 100, 100]
+      'depth-0': [255, 255, 255], 'depth-1': [252, 211, 77], 'depth-2': [52, 211, 153],
+      'depth-3': [96, 165, 250], 'depth-4': [167, 139, 250], 'depth-5': [251, 113, 133],
+      'depth-6': [34, 211, 238], 'depth-7': [251, 146, 60], 'depth-8': [244, 114, 182],
+      'depth-9': [163, 230, 53], 'depth-10': [129, 140, 248], 'depth-11': [45, 212, 191],
+      'branch': [60, 60, 60]
     };
 
     // --- PHASE 1: Pre-calculate wrapped structure and total height ---
@@ -369,7 +373,7 @@ const UIController = {
       if (!prefixEl || !textEl) return;
 
       const prefixText = cleanText(prefixEl.textContent);
-      const labelText = cleanText(textEl.childNodes[0].textContent); // Text before meaning span
+      const labelText = cleanText(textEl.childNodes[0].textContent);
       const meaningText = meaningEl ? cleanText(meaningEl.textContent) : "";
 
       const textX = padding + (prefixText.length * charWidth);
@@ -389,22 +393,28 @@ const UIController = {
 
       processedLines.push({
         prefix: prefixText,
-        wrapPrefix: prefixText.replace(/\|- $/, '|  ').replace(/\|_ $/, '   '),
+        // Calculate a "spacer" prefix for wrapped lines
+        wrapPrefix: prefixText.replace(/\+-- $/, '|   ').replace(/`-- $/, '    ').replace(/\|/g, '|').replace(/-/g, ' '),
         labelLines: wrappedLabels,
         meaningLines: wrappedMeanings,
         colorClass: Array.from(textEl.classList).find(c => c.startsWith('depth-')) || 'branch'
       });
 
-      totalLinesNeeded += wrappedLabels.length + wrappedMeanings.length + 0.5; // +0.5 for spacing between nodes
+      totalLinesNeeded += wrappedLabels.length + wrappedMeanings.length + 0.3; // Muted gap
     });
 
     const pdfHeight = (totalLinesNeeded * lineHeight) + (padding * 2);
 
     // --- PHASE 2: Render ---
-    const pdf = new jsPDF({ orientation: 'l', unit: 'pt', format: [pdfWidth, pdfHeight] });
-    pdf.setProperties({ title: rootLabel });
-    pdf.setFillColor(255, 255, 255);
-    pdf.rect(0, 0, pdfWidth, pdfHeight, 'F');
+    const pdf = new jsPDF({ orientation: 'p', unit: 'pt', format: [pdfWidth, Math.max(841.89, pdfHeight)] });
+    pdf.setProperties({ title: rootLabel, author: 'Gemini FileTree' });
+    
+    // Background
+    pdf.setFillColor(10, 10, 10); // Dark background for exported PDF too? 
+    // Actually user said "colors not good", maybe they want a white background for PDF?
+    // Let's go with a very dark grey to match the UI, it's more "pro".
+    pdf.rect(0, 0, pdfWidth, Math.max(841.89, pdfHeight), 'F');
+    
     pdf.setFont("courier", "bold");
     pdf.setFontSize(fontSize);
 
@@ -414,36 +424,38 @@ const UIController = {
       const nodeColor = colorMap[line.colorClass] || [100, 100, 100];
       const textX = padding + (line.prefix.length * charWidth);
 
-      // 1. Draw Label
-      pdf.setTextColor(100, 100, 100);
+      // 1. Draw Prefix (ASCII Tree) - now with muted node color
+      pdf.setTextColor(60, 60, 60); 
       pdf.text(line.prefix, padding, currentY);
+
+      // 2. Draw Label
       pdf.setTextColor(nodeColor[0], nodeColor[1], nodeColor[2]);
       pdf.text(line.labelLines[0], textX, currentY);
 
       for (let i = 1; i < line.labelLines.length; i++) {
         currentY += lineHeight;
-        pdf.setTextColor(100, 100, 100);
+        pdf.setTextColor(60, 60, 60);
         pdf.text(line.wrapPrefix, padding, currentY);
         pdf.setTextColor(nodeColor[0], nodeColor[1], nodeColor[2]);
         pdf.text(line.labelLines[i], textX, currentY);
       }
 
-      // 2. Draw Meaning (if exists)
+      // 3. Draw Meaning (if exists)
       if (line.meaningLines.length > 0) {
         line.meaningLines.forEach(mLine => {
           currentY += lineHeight;
-          pdf.setTextColor(100, 100, 100);
+          pdf.setTextColor(60, 60, 60);
           pdf.text(line.wrapPrefix, padding, currentY);
-          pdf.setTextColor(150, 150, 150); // Muted grey for meaning
+          pdf.setTextColor(80, 80, 80); // Muted grey for meaning
           pdf.text(mLine, textX, currentY);
         });
       }
 
-      currentY += lineHeight * 1.5; // Gap between nodes
+      currentY += lineHeight * 1.3;
     });
 
-    pdf.save(`${rootLabel.toLowerCase().replace(/\s+/g, '-')}-deep.pdf`);
-    this.notifyUser("Deep-Scan PDF Exported");
+    pdf.save(`${rootLabel.toLowerCase().replace(/\s+/g, '-')}-architecture.pdf`);
+    this.notifyUser("Vertical PDF Exported");
   },
 
   refreshStatistics() {
