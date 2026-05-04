@@ -430,21 +430,26 @@ const UIController = {
           }
           
           pdf.setTextColor(color[0], color[1], color[2]);
-          pdf.text(textToRender, currentX, currentY);
+          // Important: explicitly set no-wrap behavior by using raw text with fixed char spacing
+          pdf.text(textToRender, currentX, currentY, { charSpace: 0 });
           
           // Move cursor. Since it's monospaced, we just count chars.
           currentX += textToRender.length * charWidth;
         }
       };
 
-      // Flatten structure to process in order (since branch-wrap might nest)
+      // Flatten structure to process in order
       const walk = (n) => {
-        if (n.classList && n.classList.contains('node-text')) {
-          processNode(n); // Process as a single unit
+        if (n.nodeType === Node.TEXT_NODE) {
+          processNode(n);
+          return;
+        }
+        if (n.classList && (n.classList.contains('node-text') || n.classList.contains('branch') || n.classList.contains('text-muted'))) {
+          processNode(n);
           return;
         }
         if (n.childNodes.length > 0) {
-          n.childNodes.forEach(child => walk(child));
+          Array.from(n.childNodes).forEach(child => walk(child));
         } else {
           processNode(n);
         }

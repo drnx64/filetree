@@ -286,3 +286,11 @@ footer { height: var(--footer-height); padding: 0 1.5rem; background: var(--bg-s
 .pr-2 { padding-right: 0.5rem; }
 .mr-1 { margin-right: 0.25rem; }
 .border-r { border-right: 1px solid rgba(255,255,255,0.1); }
+
+/* Helper classes used in preview */
+.italic { font-style: italic; }
+.opacity-40 { opacity: 0.4; }
+.text-muted { color: var(--text-muted); }
+.text-\[0\.7rem\] { font-size: 0.7rem; }
+.ml-1 { margin-left: 0.25rem; }
+.select-none { user-select: none; }
