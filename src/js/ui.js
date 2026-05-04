@@ -419,27 +419,28 @@ const UIController = {
       const nodeColor = colorMap[line.colorClass] || [100, 100, 100];
       const textX = padding + (line.prefix.length * charWidth);
 
+      // Helper to blend color with background (10, 10, 10) for "alpha" effect
+      const blend = (color, alpha) => color.map(c => Math.round(c * alpha + 10 * (1 - alpha)));
+      const mutedColor = blend(nodeColor, 0.4);
+      const ghostColor = blend(nodeColor, 0.15);
+
       // 1. Draw Prefix (ASCII Tree) - use courier for alignment
       pdf.setFont("courier", "bold");
       pdf.setFontSize(fontSize);
-      pdf.setTextColor(nodeColor[0], nodeColor[1], nodeColor[2]);
-      pdf.setAlpha(0.4); // Muted prefix
+      pdf.setTextColor(mutedColor[0], mutedColor[1], mutedColor[2]);
       pdf.text(line.prefix, padding, currentY);
-      pdf.setAlpha(1);
 
       // 2. Draw Label - use helvetica (sans-serif) for "Outfit" feel
       pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(fontSize + 1); // Sans-serif can be slightly larger
+      pdf.setFontSize(fontSize + 1); 
       pdf.setTextColor(nodeColor[0], nodeColor[1], nodeColor[2]);
       pdf.text(line.labelLines[0], textX, currentY);
 
       for (let i = 1; i < line.labelLines.length; i++) {
         currentY += lineHeight;
         pdf.setFont("courier", "bold");
-        pdf.setTextColor(nodeColor[0], nodeColor[1], nodeColor[2]);
-        pdf.setAlpha(0.4);
+        pdf.setTextColor(mutedColor[0], mutedColor[1], mutedColor[2]);
         pdf.text(line.wrapPrefix, padding, currentY);
-        pdf.setAlpha(1);
         
         pdf.setFont("helvetica", "bold");
         pdf.setTextColor(nodeColor[0], nodeColor[1], nodeColor[2]);
@@ -451,13 +452,12 @@ const UIController = {
         line.meaningLines.forEach(mLine => {
           currentY += lineHeight;
           pdf.setFont("courier", "bold");
-          pdf.setAlpha(0.2);
+          pdf.setTextColor(ghostColor[0], ghostColor[1], ghostColor[2]);
           pdf.text(line.wrapPrefix, padding, currentY);
-          pdf.setAlpha(1);
           
           pdf.setFont("helvetica", "normal");
           pdf.setFontSize(fontSize - 1);
-          pdf.setTextColor(100, 100, 100); // Muted grey for meaning
+          pdf.setTextColor(100, 100, 100); 
           pdf.text(mLine, textX, currentY);
         });
       }
