@@ -287,14 +287,7 @@ const UIController = {
     // Connector: Belongs to the current node
     const connector = isRoot ? '' : (isActuallyLast ? '└─ ' : '├─ ');
 
-    let output = `<span class="branch-wrap">${prefixHtml}<span class="branch ${colorClass}">${connector}</span></span><span class="${rootClass} ${highlightClass} ${draggingClass} ${dropTargetClass} ${colorClass} node-text" data-id="${node.id}" draggable="true">${labelDisplay}</span>\n`;
-
-    if (node.meaning) {
-      const meaningConnector = isRoot ? '' : `<span class="branch ${colorClass}">${isActuallyLast ? '   ' : '│  '}</span>`;
-      output += `<span class="branch-wrap">${prefixHtml}${meaningConnector}</span><span class="text-muted italic opacity-40 text-[0.7rem] ml-1 select-none">${this.escapeHtml(node.meaning)}</span>\n`;
-    }
-
-    return output;
+    return `<span class="branch-wrap">${prefixHtml}<span class="branch ${colorClass}">${connector}</span></span><span class="${rootClass} ${highlightClass} ${draggingClass} ${dropTargetClass} ${colorClass} node-text" data-id="${node.id}" draggable="true">${labelDisplay}</span>\n`;
   },
 
   // ── EXPORT SPECIALISTS ──
@@ -364,10 +357,11 @@ const UIController = {
 
     // Calculate PDF dimensions (Fixed width, dynamic height)
     const pdfWidth = 1200; 
-    const pdfHeight = (lines.length * lineHeight) + (padding * 2);
+    // Initial estimation, will be corrected during rendering if needed
+    const pdfHeight = (lines.length * lineHeight * 2) + (padding * 2);
 
     const pdf = new jsPDF({
-      orientation: pdfWidth > pdfHeight ? 'l' : 'p',
+      orientation: 'l',
       unit: 'pt',
       format: [pdfWidth, pdfHeight]
     });
@@ -410,52 +404,50 @@ const UIController = {
     lines.forEach(lineHtml => {
       const lineContainer = document.createElement('div');
       lineContainer.innerHTML = lineHtml;
-      let currentX = padding;
-      let maxLineHeightIncrease = 0;
+      
+      const prefixEl = lineContainer.querySelector('.branch-wrap');
+      const textEl = lineContainer.querySelector('.node-text');
+      
+      if (!prefixEl || !textEl) return;
 
-      // Iterate through spans and text pieces
-      const processNode = (node) => {
-        const textToRender = cleanText(node.textContent);
-        const maxWidth = pdfWidth - currentX - padding;
+      const prefixText = cleanText(prefixEl.textContent);
+      const nodeText = cleanText(textEl.textContent);
+      
+      // Calculate wrap prefix: replace last connector |- or |_ with |  or space
+      // This ensures vertical lines continue correctly for multi-line labels
+      const wrapPrefix = prefixText
+        .replace(/\|- $/, '|  ')
+        .replace(/\|_ $/, '   ');
 
-        if (node.nodeType === Node.TEXT_NODE) {
-          pdf.setTextColor(150, 150, 150);
-          const wrapped = pdf.splitTextToSize(textToRender, maxWidth);
-          pdf.text(wrapped, currentX, currentY);
-          maxLineHeightIncrease = Math.max(maxLineHeightIncrease, (wrapped.length - 1) * lineHeight);
-          currentX += textToRender.length * charWidth;
-        } else if (node.nodeType === Node.ELEMENT_NODE) {
-          let color = [100, 100, 100];
-          for (const [cls, rgb] of Object.entries(colorMap)) {
-            if (node.classList.contains(cls)) { color = rgb; break; }
-          }
-          pdf.setTextColor(color[0], color[1], color[2]);
+      const textX = padding + (prefixText.length * charWidth);
+      const maxWidth = pdfWidth - textX - padding;
+      const wrappedLines = pdf.splitTextToSize(nodeText, maxWidth);
 
-          if (node.classList.contains('node-text') || node.classList.contains('text-muted')) {
-            // Apply word wrap for labels and meanings
-            const wrapped = pdf.splitTextToSize(textToRender, maxWidth);
-            pdf.text(wrapped, currentX, currentY);
-            maxLineHeightIncrease = Math.max(maxLineHeightIncrease, (wrapped.length - 1) * lineHeight);
-          } else {
-            // No-wrap for connectors/branches
-            pdf.text(textToRender, currentX, currentY);
-          }
-          
-          currentX += textToRender.length * charWidth;
-        }
-      };
+      // A. Draw first line (Prefix + First chunk of text)
+      pdf.setTextColor(100, 100, 100);
+      pdf.text(prefixText, padding, currentY);
+      
+      let nodeColor = [100, 100, 100];
+      for (const [cls, rgb] of Object.entries(colorMap)) {
+        if (textEl.classList.contains(cls)) { nodeColor = rgb; break; }
+      }
+      pdf.setTextColor(nodeColor[0], nodeColor[1], nodeColor[2]);
+      pdf.text(wrappedLines[0], textX, currentY);
 
-      const walk = (n) => {
-        if (n.nodeType === Node.TEXT_NODE) { processNode(n); return; }
-        if (n.classList && (n.classList.contains('node-text') || n.classList.contains('branch') || n.classList.contains('text-muted'))) {
-          processNode(n); return;
-        }
-        if (n.childNodes.length > 0) { Array.from(n.childNodes).forEach(child => walk(child)); }
-        else { processNode(n); }
-      };
+      // B. Draw subsequent wrapped lines
+      for (let i = 1; i < wrappedLines.length; i++) {
+        currentY += lineHeight;
+        
+        // Repeated Prefix (Structural lines)
+        pdf.setTextColor(100, 100, 100);
+        pdf.text(wrapPrefix, padding, currentY);
+        
+        // Wrapped Text chunk
+        pdf.setTextColor(nodeColor[0], nodeColor[1], nodeColor[2]);
+        pdf.text(wrappedLines[i], textX, currentY);
+      }
 
-      walk(lineContainer);
-      currentY += lineHeight + maxLineHeightIncrease;
+      currentY += lineHeight;
     });
 
     pdf.save(`${rootLabel.toLowerCase().replace(/\s+/g, '-')}-${Date.now()}.pdf`);
