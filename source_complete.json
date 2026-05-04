@@ -1,0 +1,927 @@
+[
+  {
+    "id": "1",
+    "label": "GEOLOGICAL AND GEOPHYSICAL INVESTIGATION IN CIVIL ENGINEERING",
+    "meaning": "The overall study of what's underground using physics-based tools and on-site exploration methods — so engineers can design safe and cost-effective structures without unnecessary digging.",
+    "expanded": true,
+    "children": [
+      {
+        "id": "2",
+        "label": "GEOPHYSICAL INVESTIGATIONS",
+        "meaning": "The broad category of underground investigation techniques that use physical measurements (like sound, electricity, magnetism, gravity) taken at the surface to figure out what's below — without having to dig.",
+        "expanded": true,
+        "children": [
+          {
+            "id": "3",
+            "label": "Geophysics (THE SCIENCE)",
+            "meaning": "The science that uses physics to study the Earth's structure, composition, and internal processes. It measures things like gravity, magnetism, seismic waves, and electromagnetic energy to understand what's below the surface.",
+            "expanded": true,
+            "children": []
+          },
+          {
+            "id": "4",
+            "label": "Geophysical Investigations (THE APPLICATION)",
+            "meaning": "The practical use of geophysics — instead of digging, scientists measure physical properties at the surface and interpret those measurements to understand underground conditions (rocks, minerals, groundwater, etc.).",
+            "expanded": true,
+            "children": [
+              {
+                "id": "4a",
+                "label": "Why Use Geophysical Investigation Instead of Excavation?",
+                "meaning": "Five key reasons engineers prefer geophysical methods over just digging.",
+                "expanded": true,
+                "children": [
+                  {
+                    "id": "4a1",
+                    "label": "Non-Destructive",
+                    "meaning": "You don't disturb the site. Important when the area is already developed, protected, or expensive to restore.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "4a2",
+                    "label": "Faster Coverage of Large Areas",
+                    "meaning": "You can scan a wide area quickly. Excavation takes much longer and needs heavy labor and equipment.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "4a3",
+                    "label": "Cost Effective",
+                    "meaning": "Geophysical methods help engineers decide where to dig (if at all), avoiding expensive and unnecessary excavation.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "4a4",
+                    "label": "Safety Purposes",
+                    "meaning": "Excavation can be dangerous if there are unknown hazards underground (like unstable soil, buried utilities, or voids). Geophysical surveys give engineers a 'map' first before risking it.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "4a5",
+                    "label": "Access to Deep Layers",
+                    "meaning": "Digging is limited in depth. Methods like seismic surveys can detect conditions much deeper than any excavation can reach.",
+                    "expanded": true,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "4b",
+                "label": "Applications of Geophysical Investigations",
+                "meaning": "What geophysical investigations are actually used for in the real world.",
+                "expanded": true,
+                "children": [
+                  {
+                    "id": "4b1",
+                    "label": "Regional Geology Problem Solving",
+                    "meaning": "Helps understand large-scale underground structures and geological history of a region.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "4b2",
+                    "label": "Locating Mineral Deposits",
+                    "meaning": "Finds and estimates underground mineral deposits that have economic value (like iron, copper, or gold).",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "4b3",
+                    "label": "Groundwater Assessment",
+                    "meaning": "Finds and assesses where groundwater is located and evaluates its quality.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "4b4",
+                    "label": "Geological Problem Solving",
+                    "meaning": "Used to solve specific underground problems related to geology that affect construction or resource extraction.",
+                    "expanded": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "5",
+            "label": "METHODS IN GEOPHYSICAL INVESTIGATIONS",
+            "meaning": "Geophysical methods are divided into two main types based on whether energy is naturally occurring or artificially introduced.",
+            "expanded": true,
+            "children": [
+              {
+                "id": "6",
+                "label": "Passive Methods",
+                "meaning": "Techniques that only measure natural physical fields of the Earth — no artificial energy is sent into the ground. Think of it like just 'listening' to what the Earth naturally gives off (gravity, magnetism, natural radiation, natural heat, etc.).",
+                "expanded": true,
+                "children": [
+                  {
+                    "id": "6a",
+                    "label": "Characteristics of Passive Methods",
+                    "meaning": "Key features that define how passive methods work.",
+                    "expanded": true,
+                    "children": [
+                      { "id": "6a1", "label": "No energy sent into the ground", "meaning": "Only natural signals are measured — nothing is artificially injected.", "expanded": true, "children": [] },
+                      { "id": "6a2", "label": "Good for large-scale regional studies", "meaning": "Works well for covering big areas since it just measures what's already there.", "expanded": true, "children": [] },
+                      { "id": "6a3", "label": "Less control over signal source", "meaning": "You can't control when or how strong the natural signal is.", "expanded": true, "children": [] },
+                      { "id": "6a4", "label": "Often used for mineral exploration and regional mapping", "meaning": "Best suited for broad surveys rather than pinpointing specific small features.", "expanded": true, "children": [] }
+                    ]
+                  },
+                  {
+                    "id": "6b",
+                    "label": "Advantages of Passive Methods",
+                    "meaning": "What makes passive methods useful.",
+                    "expanded": true,
+                    "children": [
+                      { "id": "6b1", "label": "Lower operational cost", "meaning": "Cheaper to run because no energy source or complex equipment is needed.", "expanded": true, "children": [] },
+                      { "id": "6b2", "label": "No ground disturbance", "meaning": "The site stays untouched since you're only measuring natural signals.", "expanded": true, "children": [] },
+                      { "id": "6b3", "label": "Good for large area surveys", "meaning": "Effective for regional mapping, mineral exploration, and broad subsurface characterization.", "expanded": true, "children": [] },
+                      { "id": "6b4", "label": "Can investigate deeper structures", "meaning": "Natural fields can penetrate very deep, revealing structures that active methods may not reach.", "expanded": true, "children": [] }
+                    ]
+                  },
+                  {
+                    "id": "6c",
+                    "label": "Disadvantages of Passive Methods",
+                    "meaning": "The limitations of passive methods.",
+                    "expanded": true,
+                    "children": [
+                      { "id": "6c1", "label": "Cannot control signal source", "meaning": "You rely on what nature provides, so signal strength and timing are unpredictable.", "expanded": true, "children": [] },
+                      { "id": "6c2", "label": "Less detailed results", "meaning": "Usually gives lower resolution images compared to active methods.", "expanded": true, "children": [] },
+                      { "id": "6c3", "label": "More interpretation uncertainty", "meaning": "Results are indirect and often need additional supporting data to be meaningful.", "expanded": true, "children": [] },
+                      { "id": "6c4", "label": "Sensitive to external noise", "meaning": "Outside interference (like traffic or industrial activity) can distort readings.", "expanded": true, "children": [] }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "7",
+                "label": "Active Methods",
+                "meaning": "Techniques that introduce artificial energy into the ground (like vibrations or electric currents) and measure how that energy travels through underground materials. Think of it like 'sending a signal' and studying the 'echo' that comes back.",
+                "expanded": true,
+                "children": [
+                  {
+                    "id": "7a",
+                    "label": "Characteristics of Active Methods",
+                    "meaning": "Key features that define how active methods work.",
+                    "expanded": true,
+                    "children": [
+                      { "id": "7a1", "label": "Requires an artificial energy source", "meaning": "A controlled signal (vibration, electric current, etc.) is injected into the ground.", "expanded": true, "children": [] },
+                      { "id": "7a2", "label": "More controlled and precise", "meaning": "Since you control the signal, results are clearer and more reliable.", "expanded": true, "children": [] },
+                      { "id": "7a3", "label": "Can give detailed subsurface images", "meaning": "Produces higher-resolution images of underground structures.", "expanded": true, "children": [] },
+                      { "id": "7a4", "label": "Common in engineering site investigations", "meaning": "Widely used for roads, tunnels, foundations, and buried utility mapping.", "expanded": true, "children": [] }
+                    ]
+                  },
+                  {
+                    "id": "7b",
+                    "label": "Advantages of Active Methods",
+                    "meaning": "What makes active methods powerful.",
+                    "expanded": true,
+                    "children": [
+                      { "id": "7b1", "label": "Clearer and more detailed data", "meaning": "Controlled source means consistent, high-quality data.", "expanded": true, "children": [] },
+                      { "id": "7b2", "label": "Better control of data collection", "meaning": "Engineers can choose when, where, and how strong to send the signal.", "expanded": true, "children": [] },
+                      { "id": "7b3", "label": "Suitable for engineering site investigations", "meaning": "Great for specific civil engineering projects like road foundations, tunnels, and buried infrastructure.", "expanded": true, "children": [] },
+                      { "id": "7b4", "label": "Faster for detailed local investigation", "meaning": "Works well for getting quick, precise data on a specific site.", "expanded": true, "children": [] }
+                    ]
+                  },
+                  {
+                    "id": "7c",
+                    "label": "Disadvantages of Active Methods",
+                    "meaning": "The limitations of active methods.",
+                    "expanded": true,
+                    "children": [
+                      { "id": "7c1", "label": "More expensive", "meaning": "Requires energy-generating equipment and sometimes more manpower.", "expanded": true, "children": [] },
+                      { "id": "7c2", "label": "More site disturbance", "meaning": "Sending energy into the ground can disturb the site, especially when explosives or heavy vibrators are used.", "expanded": true, "children": [] },
+                      { "id": "7c3", "label": "Limited coverage area", "meaning": "Usually better for specific small sites rather than very large regional surveys.", "expanded": true, "children": [] },
+                      { "id": "7c4", "label": "Depth limitations", "meaning": "Depending on the method used, some active techniques cannot penetrate very deep underground.", "expanded": true, "children": [] }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "8",
+            "label": "CLASSIFICATION OF GEOPHYSICAL METHODS",
+            "meaning": "Geophysical methods are grouped based on what physical property they measure. Each method detects a specific property (like density, magnetism, resistivity, etc.) to figure out what's underground.",
+            "expanded": true,
+            "children": [
+              {
+                "id": "9",
+                "label": "GRAVITY METHOD",
+                "meaning": "A passive method that measures tiny variations in Earth's gravitational pull to detect differences in underground rock density. Denser rocks pull harder — so gravity measurements reveal what's buried below.",
+                "expanded": true,
+                "children": [
+                  {
+                    "id": "9a",
+                    "label": "Physical Property Measured: Density",
+                    "meaning": "Different rock types have different densities. Denser rocks have greater gravitational pull. If a dense rock layer is arched upward (like an anticline), gravity is stronger over that axis.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "9b",
+                    "label": "Principle",
+                    "meaning": "Gravity surveys measure variations in Earth's gravitational field caused by differences in subsurface rock density. Areas with denser rocks show stronger gravity readings. This helps map underground structures.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "9c",
+                    "label": "Instrument: Gravimeter",
+                    "meaning": "A highly sensitive weighing device that measures the strength of the gravitational field from place to place — not the absolute gravity, but the tiny variations between locations.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "9d",
+                    "label": "Applications",
+                    "meaning": "What the Gravity Method is used for.",
+                    "expanded": true,
+                    "children": [
+                      { "id": "9d1", "label": "Mineral Exploration and Deposit Identification", "meaning": "Detects dense mineral deposits (like iron or copper) by measuring gravity anomalies caused by high-density materials underground.", "expanded": true, "children": [] },
+                      { "id": "9d2", "label": "Oil and Gas Exploration and Reservoir Characterization", "meaning": "Helps locate underground structures like salt domes that may trap oil or gas, and can monitor how reservoirs change over time.", "expanded": true, "children": [] },
+                      { "id": "9d3", "label": "Geological Mapping and Structural Interpretation", "meaning": "Maps underground geological features such as faults, folds, and rock formations to understand the Earth's structure.", "expanded": true, "children": [] }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "10",
+                "label": "MAGNETIC METHOD",
+                "meaning": "A passive method that measures variations in Earth's magnetic field caused by differences in the magnetic properties of underground rocks. Rocks with different magnetic characteristics cause detectable 'magnetic anomalies' at the surface.",
+                "expanded": true,
+                "children": [
+                  {
+                    "id": "10a",
+                    "label": "Physical Property Measured: Magnetic Susceptibility",
+                    "meaning": "How easily a material becomes magnetized when exposed to a magnetic field. Different rocks have different susceptibilities, creating measurable variations in the magnetic field above them.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "10b",
+                    "label": "Principle",
+                    "meaning": "Subsurface bodies with magnetic properties different from surrounding rocks produce magnetic anomalies detectable at the surface. Measurements include total magnetic field intensity, direction, and its spatial components. Often combined with gravity surveys for better accuracy.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "10c",
+                    "label": "Applications",
+                    "meaning": "What the Magnetic Method is used for.",
+                    "expanded": true,
+                    "children": [
+                      { "id": "10c1", "label": "Oil and Gas Exploration", "meaning": "Helps delineate large structural forms favorable for the accumulation of oil and gas.", "expanded": true, "children": [] },
+                      { "id": "10c2", "label": "Geologic Mapping", "meaning": "Helps map underground rock formations, faults, and structural boundaries.", "expanded": true, "children": [] },
+                      { "id": "10c3", "label": "Mineral Exploration", "meaning": "Used to locate magnetic mineral deposits such as iron ore, nickel, and other metallic minerals.", "expanded": true, "children": [] },
+                      { "id": "10c4", "label": "Archaeological Investigation", "meaning": "Detects buried structures, artifacts, and ancient settlements without digging.", "expanded": true, "children": [] }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "11",
+                "label": "ELECTRICAL METHOD",
+                "meaning": "A group of geophysical methods that can be active or passive, relying on variations in electrical properties of underground materials (like resistivity, conductivity, or natural voltage) to reveal subsurface conditions.",
+                "expanded": true,
+                "children": [
+                  {
+                    "id": "12",
+                    "label": "Electrical Resistivity Method",
+                    "meaning": "An active method that measures how strongly underground materials resist or conduct electrical current. Engineers inject current into the ground and measure how it flows — different materials (rock, water, clay, etc.) resist current differently, revealing what's below.",
+                    "expanded": true,
+                    "children": [
+                      {
+                        "id": "12a",
+                        "label": "How It Works",
+                        "meaning": "Current is injected through two electrodes, and voltage is measured with another pair. Current lines diverge around resistive bodies and converge toward conductive ones, painting a picture of subsurface materials.",
+                        "expanded": true,
+                        "children": []
+                      },
+                      {
+                        "id": "13",
+                        "label": "Profiling",
+                        "meaning": "Detects lateral (side-to-side) changes in the subsurface. The electrode spacing stays the same, but the whole setup moves along the ground — same depth of investigation, different locations. Used to trace changes in rock/soil type horizontally.",
+                        "expanded": true,
+                        "children": []
+                      },
+                      {
+                        "id": "14",
+                        "label": "Sounding",
+                        "meaning": "Detects vertical (up-down) changes in the subsurface. The electrode spacing is gradually increased at one fixed location — same location, increasing depth. Used to find layering of materials below a specific point.",
+                        "expanded": true,
+                        "children": []
+                      },
+                      {
+                        "id": "12b",
+                        "label": "Uses of Electrical Resistivity Method",
+                        "meaning": "Practical applications of the electrical resistivity method.",
+                        "expanded": true,
+                        "children": [
+                          { "id": "12b1", "label": "Environmental Investigation and Contamination Monitoring", "meaning": "Detects pollutants or contaminated groundwater by identifying unusual conductivity patterns underground.", "expanded": true, "children": [] },
+                          { "id": "12b2", "label": "Groundwater and Hydrogeological Studies", "meaning": "Finds aquifers and maps water-bearing layers underground.", "expanded": true, "children": [] },
+                          { "id": "12b3", "label": "Engineering and Geotechnical Investigation", "meaning": "Assesses soil and rock properties for foundation design, construction planning, and site safety.", "expanded": true, "children": [] },
+                          { "id": "12b4", "label": "Mineral and Geothermal Exploration", "meaning": "Locates conductive mineral deposits and geothermal heat sources.", "expanded": true, "children": [] },
+                          { "id": "12b5", "label": "Geological Mapping and Hazard Assessment", "meaning": "Maps underground geology and identifies hazards like faults, sinkholes, or unstable zones.", "expanded": true, "children": [] },
+                          { "id": "12b6", "label": "Archaeological Investigation", "meaning": "Finds buried ruins or artifacts by detecting subsurface anomalies.", "expanded": true, "children": [] },
+                          { "id": "12b7", "label": "Oil and Gas Exploration", "meaning": "Helps identify formations associated with hydrocarbon accumulation.", "expanded": true, "children": [] }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "15",
+                    "label": "Electromagnetic Method",
+                    "meaning": "Uses electromagnetic (EM) fields to study underground electrical properties. An alternating current is sent through transmitting coils, creating EM fields that induce currents in the ground. The resulting 'secondary fields' are picked up by receiving coils — variations reveal conductivity anomalies like ore bodies or geological structures. Can be active (uses a transmitter) or passive (measures natural EM fields).",
+                    "expanded": true,
+                    "children": [
+                      {
+                        "id": "15a",
+                        "label": "Active EM Example: Ground Penetrating Radar (GPR)",
+                        "meaning": "Sends artificial electromagnetic waves into the ground and measures the reflected signals to detect underground objects or layers — like an underground radar scan.",
+                        "expanded": true,
+                        "children": []
+                      },
+                      {
+                        "id": "15b",
+                        "label": "Passive EM Example: Magnetotellurics (MT)",
+                        "meaning": "Measures naturally occurring electromagnetic fields from the Earth and atmosphere to study deep geological structures — no artificial energy needed.",
+                        "expanded": true,
+                        "children": []
+                      },
+                      {
+                        "id": "15c",
+                        "label": "Uses of Electromagnetic Method",
+                        "meaning": "Applications of the EM method in various fields.",
+                        "expanded": true,
+                        "children": [
+                          { "id": "15c1", "label": "Mineral Exploration", "meaning": "Detects metallic ore deposits by their high conductivity.", "expanded": true, "children": [] },
+                          { "id": "15c2", "label": "Groundwater Exploration", "meaning": "Finds water-bearing layers and maps aquifer boundaries.", "expanded": true, "children": [] },
+                          { "id": "15c3", "label": "Environmental Studies", "meaning": "Identifies contaminated zones or underground waste deposits.", "expanded": true, "children": [] },
+                          { "id": "15c4", "label": "Oil and Gas Exploration", "meaning": "Maps deep subsurface formations related to hydrocarbon accumulation.", "expanded": true, "children": [] },
+                          { "id": "15c5", "label": "Engineering and Infrastructure Assessment", "meaning": "Checks underground conditions beneath roads, bridges, and buildings.", "expanded": true, "children": [] },
+                          { "id": "15c6", "label": "Archaeological Investigations", "meaning": "Finds buried structures and artifacts without excavation.", "expanded": true, "children": [] },
+                          { "id": "15c7", "label": "Volcano Monitoring", "meaning": "Monitors changes in the electromagnetic signature of volcanic areas to track magma movement.", "expanded": true, "children": [] }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "16",
+                    "label": "Self-Potential Method",
+                    "meaning": "A passive electrical method that measures naturally occurring voltage differences in the ground — no current is injected. Certain minerals and groundwater interactions generate natural electrical potentials that this method can detect.",
+                    "expanded": true,
+                    "children": [
+                      {
+                        "id": "16a",
+                        "label": "Uses of Self-Potential Method",
+                        "meaning": "Applications of the self-potential method.",
+                        "expanded": true,
+                        "children": [
+                          { "id": "16a1", "label": "Groundwater Investigation", "meaning": "Detects groundwater flow and seepage by tracking natural voltage anomalies.", "expanded": true, "children": [] },
+                          { "id": "16a2", "label": "Mineral Exploration", "meaning": "Finds ore deposits that generate electrochemical potentials when in contact with electrolytes in the ground.", "expanded": true, "children": [] },
+                          { "id": "16a3", "label": "Environmental Studies", "meaning": "Tracks contaminant plumes and leachate from landfills.", "expanded": true, "children": [] },
+                          { "id": "16a4", "label": "Geothermal Exploration", "meaning": "Identifies geothermal zones by detecting heat-driven electrochemical activity.", "expanded": true, "children": [] },
+                          { "id": "16a5", "label": "Engineering Investigation", "meaning": "Identifies seepage or internal erosion in dams, embankments, and levees.", "expanded": true, "children": [] }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "17",
+                    "label": "Induced Polarization Method",
+                    "meaning": "An active method often done alongside DC Resistivity surveys. It measures how long underground materials hold an electrical charge after the current is switched off — like a 'capacitor effect.' Materials like clay and metallic minerals hold the charge longer, making them identifiable.",
+                    "expanded": true,
+                    "children": [
+                      {
+                        "id": "17a",
+                        "label": "Application",
+                        "meaning": "Commonly used to detect concentrations of clay and electrically conductive metallic mineral grains. Also used to detect presence of certain minerals that react with electrolytes in the earth to generate electrochemical potentials.",
+                        "expanded": true,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "18",
+                "label": "SEISMIC METHOD",
+                "meaning": "A method that uses seismic waves (vibrations that travel through the ground) to create detailed images of underground structures. It can be active (you create the waves artificially) or passive (you just record natural ground vibrations). It's one of the most widely used geophysical methods in civil engineering, oil and gas, and geological research.",
+                "expanded": true,
+                "children": [
+                  {
+                    "id": "18a",
+                    "label": "Physical Property Measured: Elastic Properties",
+                    "meaning": "Different underground rock layers have different elastic (stiffness/springiness) properties, which cause seismic waves to travel at different speeds. These speed differences reveal what's underground.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "18b",
+                    "label": "Principle",
+                    "meaning": "Seismic waves travel through the Earth and get reflected or refracted at layer boundaries. Instruments called geophones record when waves arrive at the surface. By analyzing travel times and velocities, engineers calculate the depth and nature of underground layers.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "21",
+                    "label": "Active Seismic Methods",
+                    "meaning": "Methods that generate artificial seismic waves (using explosives, mechanical impact, or vibration) and record how they bounce back or refract through underground layers.",
+                    "expanded": true,
+                    "children": [
+                      {
+                        "id": "23",
+                        "label": "Seismic Refraction Method (Active)",
+                        "meaning": "Sends seismic waves into the ground and measures waves that travel along deeper rock layer boundaries and 'bend' (refract) back to the surface. Recorded at distances much greater than the investigation depth. Good for depths beyond 100 meters. Used to assess foundation suitability and map deeper geological structures.",
+                        "expanded": true,
+                        "children": []
+                      },
+                      {
+                        "id": "24",
+                        "label": "Seismic Reflection Method (Active)",
+                        "meaning": "Sends seismic waves into the ground and records the waves that 'bounce' back from underground layer boundaries — like an underground echo. Good for mapping deep structures. Variations in reflection times reveal structural features like folds, faults, salt domes, and anticlines. Can map structures as deep as 20,000 feet from a single explosion.",
+                        "expanded": true,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "22",
+                    "label": "Passive Seismic Methods",
+                    "meaning": "Methods that record naturally occurring ground vibrations (from traffic, wind, earthquakes, ocean waves, etc.) without generating any artificial energy.",
+                    "expanded": true,
+                    "children": [
+                      {
+                        "id": "25",
+                        "label": "Microtremor (Ambient Noise) Analysis",
+                        "meaning": "Uses the constant small vibrations naturally present everywhere (from traffic, wind, ocean waves, and human activity) to study near-surface soil layers. Think of it as using background 'noise' to see what's below.",
+                        "expanded": true,
+                        "children": []
+                      },
+                      {
+                        "id": "26",
+                        "label": "Horizontal-to-Vertical Spectral Ratio (HVSR) Method",
+                        "meaning": "Analyzes ambient seismic noise to determine how the soil 'resonates' (vibrates) at its natural frequency, which reveals soil thickness and type. Important for earthquake hazard assessment.",
+                        "expanded": true,
+                        "children": []
+                      },
+                      {
+                        "id": "27",
+                        "label": "Seismic Noise Tomography",
+                        "meaning": "Uses background seismic noise recorded by multiple stations spread over an area to create 3D images of underground structures — like an MRI scan but for the Earth.",
+                        "expanded": true,
+                        "children": []
+                      },
+                      {
+                        "id": "28",
+                        "label": "Earthquake (Teleseismic) Studies",
+                        "meaning": "Uses seismic waves from distant earthquakes that travel through the deep Earth to analyze very deep geological structures. Since earthquakes happen globally, their waves provide data about the Earth's interior.",
+                        "expanded": true,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "29",
+                "label": "RADIOMETRIC METHOD",
+                "meaning": "A passive method that measures the natural radioactivity of rocks and soils — specifically the gamma rays emitted by radioactive elements like potassium, uranium, and thorium. More radioactive areas indicate specific rock types or ore bodies. Can be done from aircraft flying low over the ground or in boreholes.",
+                "expanded": true,
+                "children": [
+                  {
+                    "id": "29a",
+                    "label": "Physical Property Measured: Natural Radioactivity",
+                    "meaning": "Different rocks have different levels of natural radioactivity. Rocks containing radioactive ore bodies emit more gamma rays, creating detectable anomalies.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "29b",
+                    "label": "Principle",
+                    "meaning": "Different rocks emit different amounts of gamma radiation. Rocks with radioactive ore bodies show higher emission. By mapping these variations, engineers can infer subsurface rock types and identify ore-bearing zones.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "29c",
+                    "label": "Instruments Used",
+                    "meaning": "Equipment used for radiometric surveys.",
+                    "expanded": true,
+                    "children": [
+                      { "id": "29c1", "label": "Detector (Scintillation Detectors / Geiger-Müller Tubes)", "meaning": "Devices that sense gamma radiation from rocks and soils. Scintillation detectors use crystals (like sodium iodide) that flash when hit by radiation, and that flash is converted into a measurable signal.", "expanded": true, "children": [] },
+                      { "id": "29c2", "label": "Amplifier / Recording Unit", "meaning": "Amplifies the weak signal from the detector and records the gamma-ray counts for analysis.", "expanded": true, "children": [] },
+                      { "id": "29c3", "label": "Power Supply", "meaning": "Provides the electrical energy needed to run the detector and its electronic components.", "expanded": true, "children": [] }
+                    ]
+                  },
+                  {
+                    "id": "29d",
+                    "label": "Applications",
+                    "meaning": "What the Radiometric Method is used for.",
+                    "expanded": true,
+                    "children": [
+                      { "id": "29d1", "label": "Exploration of Radioactive Substances", "meaning": "Finds uranium and thorium deposits by detecting high gamma-ray emissions.", "expanded": true, "children": [] },
+                      { "id": "29d2", "label": "Location of Rare Minerals", "meaning": "Identifies rare mineral deposits that have distinct radioactive signatures.", "expanded": true, "children": [] },
+                      { "id": "29d3", "label": "Geological Mapping", "meaning": "Maps rock types and geological boundaries based on their radioactivity patterns.", "expanded": true, "children": [] },
+                      { "id": "29d4", "label": "Exploration of Oil and Gas", "meaning": "Helps identify sedimentary rock formations associated with hydrocarbon accumulation.", "expanded": true, "children": [] },
+                      { "id": "29d5", "label": "Groundwater Studies", "meaning": "Identifies certain rock types that are commonly associated with groundwater-bearing zones.", "expanded": true, "children": [] }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "30",
+                "label": "GEOTHERMAL METHOD",
+                "meaning": "A passive method that studies the Earth's underground heat and temperature distribution to locate geothermal energy sources (hot water, steam, or unusually hot rocks). Heat flows upward from the Earth's interior, and measuring how much heat different areas emit reveals underground structures and resources.",
+                "expanded": true,
+                "children": [
+                  {
+                    "id": "30a",
+                    "label": "Physical Property Measured: Thermal Conductivity",
+                    "meaning": "How well underground rocks and soils conduct heat. Different rock types conduct heat at different rates, which helps engineers distinguish between them.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "30b",
+                    "label": "Principle",
+                    "meaning": "Temperature is measured at the surface or in boreholes. The three sources of underground heat are: (1) solar heat from the sun, (2) heat from the Earth's hot interior (conduction and convection), and (3) heat from radioactive mineral decay. Corrections remove solar heat and radioactive contributions, leaving only the heat that reveals subsurface structures.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "30c",
+                    "label": "Instruments Used",
+                    "meaning": "Equipment used in geothermal surveys.",
+                    "expanded": true,
+                    "children": [
+                      { "id": "30c1", "label": "Thermistor Thermometers", "meaning": "Sensitive temperature-measuring devices used in shallow holes or deep boreholes to record underground temperatures accurately.", "expanded": true, "children": [] },
+                      { "id": "30c2", "label": "Crystal Detectors", "meaning": "Detect and measure natural radioactivity in rocks and soil. The crystal emits a flash of light when hit by radioactive particles, which is converted into an electrical signal.", "expanded": true, "children": [] },
+                      { "id": "30c3", "label": "Radiometers", "meaning": "Measure the intensity of radiation emitted by rocks and soil. Some are handheld; others are mounted on aircraft for large-area surveys.", "expanded": true, "children": [] }
+                    ]
+                  },
+                  {
+                    "id": "30d",
+                    "label": "Applications",
+                    "meaning": "What the Geothermal Method is used for.",
+                    "expanded": true,
+                    "children": [
+                      { "id": "30d1", "label": "Deep Structural Studies", "meaning": "Reveals deep underground geological formations by analyzing heat flow patterns.", "expanded": true, "children": [] },
+                      { "id": "30d2", "label": "Ore Deposits", "meaning": "Some ore bodies generate or retain heat differently from surrounding rock, making them detectable.", "expanded": true, "children": [] },
+                      { "id": "30d3", "label": "Groundwater Studies", "meaning": "Identifies groundwater movement and aquifer boundaries through temperature differences.", "expanded": true, "children": [] },
+                      { "id": "30d4", "label": "Delineation of Salt-Water Freshwater Interfaces", "meaning": "Maps where saltwater meets freshwater underground by detecting thermal differences between the two water types.", "expanded": true, "children": [] }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "31",
+        "label": "ENGINEERING GEOLOGICAL SITE INVESTIGATION",
+        "meaning": "The broader process of studying a site — both at the surface and underground — to gather all information needed for safe and economical design, construction, and maintenance of civil engineering structures.",
+        "expanded": true,
+        "children": [
+          {
+            "id": "32",
+            "label": "SITE INVESTIGATION AND GEOTECHNICAL INVESTIGATION",
+            "meaning": "Two related but distinct processes: Site Investigation is the broader study covering surface conditions, environment, and subsurface; Geotechnical Investigation is more focused — it specifically studies the soil and rock properties needed for engineering design.",
+            "expanded": true,
+            "children": [
+              {
+                "id": "33",
+                "label": "SITE INVESTIGATION",
+                "meaning": "The process of collecting information about a site — its geology, soil, groundwater, topography, hydrology, and environment — so engineers can understand the hazards and conditions before designing a structure. Without it, ground hazards remain unknown.",
+                "expanded": true,
+                "children": [
+                  {
+                    "id": "33a",
+                    "label": "Aspects That Site Investigation Covers",
+                    "meaning": "The five main areas that site investigation examines.",
+                    "expanded": true,
+                    "children": [
+                      { "id": "33a1", "label": "Hydrology", "meaning": "Water presence, water flow patterns, and groundwater conditions at and around the site.", "expanded": true, "children": [] },
+                      { "id": "33a2", "label": "Meteorology", "meaning": "Weather and climate factors that may affect the site's stability and construction (e.g., rainfall, temperature extremes).", "expanded": true, "children": [] },
+                      { "id": "33a3", "label": "Environment", "meaning": "Ecosystems, vegetation, and environmental constraints that may affect or be affected by construction.", "expanded": true, "children": [] },
+                      { "id": "33a4", "label": "Natural Resources", "meaning": "Minerals, soil, and other exploitable resources present at the site.", "expanded": true, "children": [] },
+                      { "id": "33a5", "label": "Activities and Topography", "meaning": "Human land use activities and the physical features of the land surface (slopes, hills, valleys, drainage).", "expanded": true, "children": [] }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "34",
+                "label": "GROUND (GEOTECHNICAL) INVESTIGATION",
+                "meaning": "The more focused, subsurface-only investigation that assesses soil and rock properties specifically for engineering design. It typically includes trial pits, boreholes, in-situ testing, laboratory soil testing, groundwater monitoring, and reporting.",
+                "expanded": true,
+                "children": [
+                  {
+                    "id": "34a",
+                    "label": "Difference: Site Investigation vs. Geotechnical Investigation",
+                    "meaning": "A side-by-side comparison of the two investigation types.",
+                    "expanded": true,
+                    "children": [
+                      { "id": "34a1", "label": "Site Investigation: Broader Scope", "meaning": "Covers surface AND subsurface conditions, environmental features, and overall site suitability for construction and planning.", "expanded": true, "children": [] },
+                      { "id": "34a2", "label": "Geotechnical Investigation: Focused Scope", "meaning": "Focuses specifically on subsurface soil and rock behavior for engineering design purposes (e.g., bearing capacity, settlement, stability).", "expanded": true, "children": [] }
+                    ]
+                  },
+                  {
+                    "id": "34b",
+                    "label": "MONITORING",
+                    "meaning": "Continuous or periodic observation of a site after investigation and construction — tracking ground movements (settlement, slope movement), groundwater level changes, and other changes that could affect safety or stability over time.",
+                    "expanded": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "35",
+            "label": "PURPOSE OF SITE INVESTIGATION",
+            "meaning": "Why site investigation is done — to understand subsurface conditions so structures can be designed safely and economically.",
+            "expanded": true,
+            "children": [
+              { "id": "35a", "label": "Determine Soil and Rock Profile", "meaning": "Identifies the types, thickness, and sequence of underground soil and rock layers.", "expanded": true, "children": [] },
+              { "id": "35b", "label": "Identify Geological Features", "meaning": "Finds faults, folds, and fractures that could affect ground stability and structure safety.", "expanded": true, "children": [] },
+              { "id": "35c", "label": "Establish Groundwater Table Position", "meaning": "Determines where the water table is and how it fluctuates seasonally.", "expanded": true, "children": [] },
+              { "id": "35d", "label": "Assess Physical Properties of Soil and Rock", "meaning": "Measures strength, compressibility, permeability, and density of underground materials.", "expanded": true, "children": [] },
+              { "id": "35e", "label": "Detect Contamination", "meaning": "Checks whether the soil or groundwater is polluted by chemical or industrial waste.", "expanded": true, "children": [] },
+              { "id": "35f", "label": "Gather General Site Data", "meaning": "Collects information on adjacent structures, hydrology, topography, soil maps, and seismicity to evaluate risks.", "expanded": true, "children": [] }
+            ]
+          },
+          {
+            "id": "36",
+            "label": "THREE MAJOR PARTS OF SITE INVESTIGATIONS",
+            "meaning": "Every site investigation follows three key stages: Planning, Execution, and Reporting.",
+            "expanded": true,
+            "children": [
+              {
+                "id": "36a",
+                "label": "1. PLANNING",
+                "meaning": "The stage where engineers decide what kind of investigation is needed, how much data is required, and what methods to use — all based on the type, size, and importance of the project. Goal: get reliable data at minimum cost.",
+                "expanded": true,
+                "children": []
+              },
+              {
+                "id": "36b",
+                "label": "2. EXECUTION",
+                "meaning": "The actual fieldwork and lab testing stage. Involves collecting soil/rock samples, conducting in-situ tests, studying groundwater, doing geophysical surveys, and running laboratory tests on samples.",
+                "expanded": true,
+                "children": []
+              },
+              {
+                "id": "36c",
+                "label": "3. REPORT WRITING",
+                "meaning": "Documenting all findings, analysis, charts, graphs, and engineering recommendations into a formal report that engineers and stakeholders can use for design and construction decisions.",
+                "expanded": true,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "37",
+            "label": "GENERAL OBJECTIVES OF SITE INVESTIGATION",
+            "meaning": "The overarching goals that any site investigation aims to achieve.",
+            "expanded": true,
+            "children": [
+              { "id": "37a", "label": "Assess Suitability of Site", "meaning": "Determine whether the site is appropriate for the intended project based on soil, rock, groundwater, and environmental conditions.", "expanded": true, "children": [] },
+              { "id": "37b", "label": "Evaluate Impact of Construction", "meaning": "Examine how construction activities may affect the surrounding environment and how existing ground conditions may influence the structure's performance.", "expanded": true, "children": [] },
+              { "id": "37c", "label": "Anticipate Future Conditions", "meaning": "Predict issues like settlement, groundwater changes, soil instability, or excavation difficulties that may occur during or after construction.", "expanded": true, "children": [] },
+              { "id": "37d", "label": "Develop Design and Construction Criteria", "meaning": "Use collected data to establish safe parameters like allowable bearing capacity, foundation type, and slope stability measures.", "expanded": true, "children": [] },
+              { "id": "37e", "label": "Recommend Corrective Measures", "meaning": "If bad ground conditions are found, the investigation suggests solutions such as soil improvement, drainage systems, or foundation modifications.", "expanded": true, "children": [] }
+            ]
+          },
+          {
+            "id": "38",
+            "label": "SPECIFIC OBJECTIVES OF SITE INVESTIGATION",
+            "meaning": "Detailed, concrete things the investigation aims to find out.",
+            "expanded": true,
+            "children": [
+              { "id": "38a", "label": "Determine Depth, Type, and Layering of Soil and Rock", "meaning": "Maps what materials are present underground and how they are arranged in layers.", "expanded": true, "children": [] },
+              { "id": "38b", "label": "Assess Drainage Conditions and Groundwater Behavior", "meaning": "Identifies how water drains through the site and how groundwater levels behave.", "expanded": true, "children": [] },
+              { "id": "38c", "label": "Identify Construction Challenges", "meaning": "Recognizes risks related to nearby existing structures that may be affected by construction activity.", "expanded": true, "children": [] },
+              { "id": "38d", "label": "Recognize Possible Geological Hazards", "meaning": "Identifies risks like landslides, sinkholes, faults, or unstable slopes before construction begins.", "expanded": true, "children": [] },
+              { "id": "38e", "label": "Conduct In-Situ Testing", "meaning": "Tests soil and rock properties directly on-site (not in a lab) to get realistic data.", "expanded": true, "children": [] },
+              { "id": "38f", "label": "Collect Soil and Rock Samples for Lab Analysis", "meaning": "Takes physical samples underground to be tested in a laboratory for detailed property analysis.", "expanded": true, "children": [] },
+              { "id": "38g", "label": "Evaluate Available Construction Materials", "meaning": "Assesses whether local soil, rock, or aggregates can be used as construction materials for the project.", "expanded": true, "children": [] }
+            ]
+          },
+          {
+            "id": "39",
+            "label": "ELEMENTS / PHASES OF INVESTIGATION",
+            "meaning": "The step-by-step process that a proper site investigation follows.",
+            "expanded": true,
+            "children": [
+              {
+                "id": "39a",
+                "label": "1. FORMULATING INVESTIGATION / STATING QUESTION",
+                "meaning": "Clearly defining the problem and what the investigation needs to achieve. This phase determines: how much data is needed, what the scope of the investigation is, how large the study area is, and how much time is available.",
+                "expanded": true,
+                "children": []
+              },
+              {
+                "id": "39b",
+                "label": "2. DATA COLLECTION (PRIMARY AND/OR SECONDARY)",
+                "meaning": "Gathering information through existing sources or direct fieldwork.",
+                "expanded": true,
+                "children": [
+                  {
+                    "id": "39b1",
+                    "label": "Office Study (Secondary Data Collection)",
+                    "meaning": "Reviewing all existing records about the site — geology maps, aerial photos, reports, hydrology data — before any fieldwork. This reduces time and cost by knowing what to look for before going out.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "39b2",
+                    "label": "Surface Exploration (Primary Data Collection)",
+                    "meaning": "Direct observation and mapping of visible surface conditions — locating springs, mapping landslides, measuring rock outcrops. Data is transferred into maps as final outputs.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "39b3",
+                    "label": "Subsurface Exploration (Primary Data Collection)",
+                    "meaning": "Investigating what's below the ground surface through direct methods (test pits, trenches, drilling) and indirect methods (geophysical surveys). Data is compiled as geologic profiles, graphic logs, or 3D representations.",
+                    "expanded": true,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "39c",
+                "label": "3. DATA INTERPRETATION",
+                "meaning": "Analyzing and evaluating collected data to answer investigation questions and support decision-making. Done throughout data collection (not just at the end) to guide further investigation and avoid collecting irrelevant information.",
+                "expanded": true,
+                "children": []
+              },
+              {
+                "id": "39d",
+                "label": "4. COMMUNICATION",
+                "meaning": "Presenting results, conclusions, and recommendations to the right audience (engineers, government agencies, managers, courts). Can be done through public presentations, oral reports, or written reports. Visual aids (diagrams, pictures) are used to help non-technical audiences understand the findings.",
+                "expanded": true,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "40",
+            "label": "STAGES OF SITE INVESTIGATION",
+            "meaning": "The common stages that a site investigation project goes through, from first look to final monitoring after construction.",
+            "expanded": true,
+            "children": [
+              {
+                "id": "40a",
+                "label": "1. INITIAL / PRELIMINARY / RECONNAISSANCE STUDY",
+                "meaning": "The first stage — gather basic information about the site and spot obvious issues before detailed investigation begins. Involves collecting existing records (maps, reports), gathering data from human activities (wells, quarries, mines), and doing a physical walk-over inspection of the site.",
+                "expanded": true,
+                "children": []
+              },
+              {
+                "id": "40b",
+                "label": "2. DETAILED STUDY (SITE EXPLORATION)",
+                "meaning": "More thorough investigation to gather specific technical data for design and construction. Has two main goals: determine and interpret surface and subsurface conditions, and evaluate the properties and engineering significance of the earth materials present.",
+                "expanded": true,
+                "children": [
+                  {
+                    "id": "40b1",
+                    "label": "Surface Exploration",
+                    "meaning": "Examining visible soil and rock conditions at the ground surface to understand the geological processes that formed them. Provides info on surface characteristics and the site's geological history.",
+                    "expanded": true,
+                    "children": []
+                  },
+                  {
+                    "id": "40b2",
+                    "label": "Subsurface Exploration",
+                    "meaning": "Investigating conditions below the ground. Determines overburden thickness, depth to bedrock, nature of rock and soil layers, groundwater presence, and structural discontinuities.",
+                    "expanded": true,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "40c",
+                "label": "METHODS OF SUBSURFACE EXPLORATION",
+                "meaning": "Specific methods used to explore what's below the ground surface.",
+                "expanded": true,
+                "children": [
+                  {
+                    "id": "41",
+                    "label": "DIRECT METHODS",
+                    "meaning": "Methods that physically penetrate the ground to get direct samples and information about underground conditions.",
+                    "expanded": true,
+                    "children": [
+                      {
+                        "id": "41a",
+                        "label": "1. Drilling / Boreholes / Probes",
+                        "meaning": "Making a hole into the ground to collect soil/rock samples, test water pressure, and understand underground layer sequences directly. Used to establish layer correlations, evaluate rock condition, collect samples, and carry out water pressure tests.",
+                        "expanded": true,
+                        "children": [
+                          {
+                            "id": "41a1",
+                            "label": "TYPES OF BORINGS",
+                            "meaning": "Different boring methods used depending on depth, soil type, and purpose.",
+                            "expanded": true,
+                            "children": [
+                              {
+                                "id": "41a1a",
+                                "label": "AUGER BORINGS",
+                                "meaning": "The simplest boring method — uses a spiral-bladed drill (auger) either hand-operated or power-driven. Maximum depth about 10 meters. Good for soils above the groundwater table.",
+                                "expanded": true,
+                                "children": [
+                                  { "id": "41a1a1", "label": "Solid (Continuous) Flight Auger", "meaning": "A continuous spiral drill added in 1.5m sections (diameter 102-204mm). Limited to non-caving soils under 10m deep. Not suitable for collecting good soil samples because cuttings get mixed as they move up the auger.", "expanded": true, "children": [] },
+                                  { "id": "41a1a2", "label": "Hollow Stem Auger (HSA)", "meaning": "Similar to continuous augers but with a hollow center — allows soil sampling and Standard Penetration Testing without removing the auger. Works like a temporary casing to stabilize the borehole. Generally used up to 30m depth.", "expanded": true, "children": [] },
+                                  { "id": "41a1a3", "label": "Bucket Auger", "meaning": "Used to get large disturbed soil samples. Diameter typically 0.60m-1.2m. Excavates in 0.3-0.6m increments. Good for gravel, cobbles, and coarse soils. Can go below groundwater level. Operated by truck-mounted equipment.", "expanded": true, "children": [] }
+                                ]
+                              },
+                              {
+                                "id": "41a1b",
+                                "label": "ROTARY DRILLING",
+                                "meaning": "A continuously rotating drill bit cuts through soil or rock while drilling fluid (water, mud, or air) cools the bit and removes cuttings. Good for clay, sand, and rock formations. NOT suitable for soils with high gravel content.",
+                                "expanded": true,
+                                "children": []
+                              },
+                              {
+                                "id": "41a1c",
+                                "label": "PERCUSSION DRILLING",
+                                "meaning": "Breaks through ground by repeatedly lifting and dropping a heavy drill bit — like hammering. Used for rocks, boulders, and hard strata. Works on all material types including glacial tills. Disadvantage: material at the bottom gets disturbed from the heavy blows, and it's more expensive.",
+                                "expanded": true,
+                                "children": []
+                              },
+                              {
+                                "id": "41a1d",
+                                "label": "CORE DRILLING",
+                                "meaning": "Extracts continuous cylindrical rock samples (core samples) from underground. Used when engineers need to see and test the exact structure and strength of rock layers. Uses drag bits for soft soils/clays and tricon roller bits for dense soils and harder rock.",
+                                "expanded": true,
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "41b",
+                        "label": "2. Manual Hand Auger Method",
+                        "meaning": "A simple, low-cost, hand-operated method for making shallow boreholes and collecting soil samples. Uses a helical (spiral) blade on a rod with a T-handle that is manually rotated into the ground. Good for basic, shallow geotechnical work.",
+                        "expanded": true,
+                        "children": []
+                      },
+                      {
+                        "id": "41c",
+                        "label": "3. Hand-Operated Power Augers",
+                        "meaning": "Portable drilling tools powered by a small motor that rotate a helical blade into the ground. Faster than hand augers. Works in soft to medium soils (clay, silt, loose sand). Mainly used for shallow boreholes and disturbed soil sample collection.",
+                        "expanded": true,
+                        "children": []
+                      },
+                      {
+                        "id": "41d",
+                        "label": "4. Drifting",
+                        "meaning": "Excavating horizontal exploratory tunnels (called 'drifts') into the ground to directly examine underground geological conditions. Used primarily in dam abutment investigations to determine the depth and quality of sound rock.",
+                        "expanded": true,
+                        "children": []
+                      },
+                      {
+                        "id": "41e",
+                        "label": "5. Test Pits / Trenches",
+                        "meaning": "Shallow excavations (typically 1-3m deep, sometimes up to 6m) dug for direct visual inspection and sampling of the upper soil layers. Quick and economical — made with hand tools or backhoes. Allows engineers to see and sample soil layers directly.",
+                        "expanded": true,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "42",
+                    "label": "INDIRECT METHODS",
+                    "meaning": "Methods that investigate underground conditions without direct physical access — mainly through geophysical techniques like magnetic, electrical, seismic, gravity, and other methods.",
+                    "expanded": true,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "40d",
+                "label": "3. IMPLEMENTATION",
+                "meaning": "The stage where the planned site investigation is actually carried out in the field and laboratory. Involves executing all selected methods to collect reliable surface and subsurface data for engineering analysis and design.",
+                "expanded": true,
+                "children": []
+              },
+              {
+                "id": "40e",
+                "label": "4. POST-CONSTRUCTION STAGE",
+                "meaning": "The final stage of site investigation — after the structure is built. Focus shifts to monitoring, evaluating, and assessing the performance of the completed structure and the ground conditions over time.",
+                "expanded": true,
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

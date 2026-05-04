@@ -215,6 +215,7 @@ class TreeManager {
     return { 
       id: String(this.idCounter++), 
       label, 
+      meaning: "",
       children: [], 
       expanded: true 
     };
@@ -281,10 +282,13 @@ class TreeManager {
   }
 
   executeRelocation(movingNode, targetNode) {
+    // 1. Remove from old location
     const oldParent = this.findParentOfNode(movingNode.id);
     const siblings = oldParent ? oldParent.children : this.nodes;
+    const index = siblings.findIndex(n => n.id === movingNode.id);
+    if (index !== -1) siblings.splice(index, 1);
     
-    siblings.splice(siblings.findIndex(n => n.id === movingNode.id), 1);
+    // 2. Add to new location
     targetNode.children.push(movingNode);
     targetNode.expanded = true;
     UIController.activeNodeId = movingNode.id;

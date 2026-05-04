@@ -21,7 +21,9 @@ const UIController = {
     breadcrumb: document.getElementById('breadcrumb-nav'),
     toast: document.getElementById('toast'),
     saveIndicator: document.getElementById('footer-save-indicator'),
-    radialContainer: document.getElementById('radial-export-container')
+    radialContainer: document.getElementById('radial-export-container'),
+    resizer: document.getElementById('sidebar-resizer'),
+    main: document.querySelector('main')
   },
 
   // ══════════════════════════════════════════════════
@@ -30,7 +32,42 @@ const UIController = {
 
   initializeApplication() {
     this.attachEventListeners();
+    this.initSidebarResizer();
     this.renderApplication();
+  },
+
+  initSidebarResizer() {
+    const resizer = this.els.resizer;
+    const main = this.els.main;
+    if (!resizer || !main) return;
+
+    let isResizing = false;
+
+    resizer.addEventListener('mousedown', (e) => {
+      isResizing = true;
+      resizer.classList.add('resizing');
+      document.body.style.cursor = 'col-resize';
+      e.preventDefault();
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!isResizing) return;
+      
+      const offsetLeft = e.clientX;
+      const minWidth = 200;
+      const maxWidth = 600;
+      
+      if (offsetLeft > minWidth && offsetLeft < maxWidth) {
+        main.style.gridTemplateColumns = `${offsetLeft}px auto 1fr`;
+      }
+    });
+
+    document.addEventListener('mouseup', () => {
+      if (!isResizing) return;
+      isResizing = false;
+      resizer.classList.remove('resizing');
+      document.body.style.cursor = 'default';
+    });
   },
 
   renderApplication() {
@@ -74,6 +111,19 @@ const UIController = {
       const nodeWrapper = document.createElement('div');
       nodeWrapper.className = 'node-item';
       nodeWrapper.appendChild(this.createNodeRowElement(node, depth, nodeColorIndex));
+      
+      // Meaning Field
+      const meaning = document.createElement('div');
+      meaning.className = 'node-meaning';
+      meaning.contentEditable = true;
+      meaning.textContent = node.meaning || '';
+      meaning.placeholder = 'Add meaning...';
+      meaning.oninput = (e) => { 
+        node.meaning = e.target.textContent; 
+        this.renderTreePreview(); 
+      };
+      meaning.onblur = () => app.persistStateToStorage();
+      nodeWrapper.appendChild(meaning);
 
       if (node.children.length > 0) {
         const childContainer = this.createChildContainer(node, searchTerm);
@@ -236,7 +286,14 @@ const UIController = {
     // Connector: Belongs to the current node
     const connector = isRoot ? '' : (isActuallyLast ? '└─ ' : '├─ ');
 
-    return `<span class="branch-wrap">${prefixHtml}<span class="branch ${colorClass}">${connector}</span></span><span class="${rootClass} ${highlightClass} ${draggingClass} ${colorClass} node-text" data-id="${node.id}" draggable="true">${labelDisplay}</span>\n`;
+    let output = `<span class="branch-wrap">${prefixHtml}<span class="branch ${colorClass}">${connector}</span></span><span class="${rootClass} ${highlightClass} ${draggingClass} ${colorClass} node-text" data-id="${node.id}" draggable="true">${labelDisplay}</span>\n`;
+
+    if (node.meaning) {
+      const meaningConnector = isRoot ? '' : `<span class="branch ${colorClass}">${isActuallyLast ? '   ' : '│  '}</span>`;
+      output += `<span class="branch-wrap">${prefixHtml}${meaningConnector}</span><span class="text-muted italic opacity-40 text-[0.7rem] ml-1 select-none">${this.escapeHtml(node.meaning)}</span>\n`;
+    }
+
+    return output;
   },
 
   // ── EXPORT SPECIALISTS ──
@@ -268,7 +325,143 @@ const UIController = {
   },
 
   exportToJsonAsync() {
-    this.initiateDownload(JSON.stringify(app.nodes, null, 2), 'source.json');
+    this.initiateDownload(JSON.stringify({ data: app.nodes, counter: app.idCounter }, null, 2), 'source.json');
+  },
+
+  exportToPdfAsync() {
+    this.notifyUser("Generating Vector PDF...");
+    const { jsPDF } = window.jspdf;
+    
+    // 0. Metadata extraction
+    const rootLabel = app.nodes[0] ? app.nodes[0].label : "Architecture";
+
+    // 1. Preparation & Layout constants
+    const fontSize = 10;
+    const lineHeight = fontSize * 1.2;
+    const charWidth = fontSize * 0.6; // Courier is roughly 0.6 of font size in width
+    const padding = 40;
+
+    // 2. Clone the render to parse safely without affecting UI
+    const source = this.els.ascii;
+    const lines = source.innerHTML.split('\n').filter(l => l.trim().length > 0);
+    
+    // Character Replacement Map for Standard Courier compatibility
+    const charMap = {
+      '├': '|-',
+      '└': '|_',
+      '─': '-',
+      '│': '|'
+    };
+
+    const cleanText = (txt) => {
+      let result = txt;
+      for (const [key, val] of Object.entries(charMap)) {
+        result = result.split(key).join(val);
+      }
+      return result;
+    };
+
+    // Calculate PDF dimensions
+    let maxLineChars = 0;
+    lines.forEach(line => {
+      const temp = document.createElement('div');
+      temp.innerHTML = line;
+      maxLineChars = Math.max(maxLineChars, cleanText(temp.textContent).length);
+    });
+
+    const pdfWidth = (maxLineChars * charWidth) + (padding * 2);
+    const pdfHeight = (lines.length * lineHeight) + (padding * 2);
+
+    const pdf = new jsPDF({
+      orientation: pdfWidth > pdfHeight ? 'l' : 'p',
+      unit: 'pt',
+      format: [pdfWidth, pdfHeight]
+    });
+
+    // 3. Set Properties
+    pdf.setProperties({
+      title: rootLabel,
+      subject: 'Architecture Export',
+      author: 'Tree Architect'
+    });
+
+    // 4. Draw Background (White)
+    pdf.setFillColor(255, 255, 255);
+    pdf.rect(0, 0, pdfWidth, pdfHeight, 'F');
+
+    // 5. Setup Font
+    pdf.setFont("courier", "bold");
+    pdf.setFontSize(fontSize);
+
+    // 6. Color Mapping (Darker for White Background)
+    const colorMap = {
+      'depth-0':  [20, 20, 20],
+      'depth-1':  [180, 83, 9],
+      'depth-2':  [4, 120, 87],
+      'depth-3':  [29, 78, 216],
+      'depth-4':  [109, 40, 217],
+      'depth-5':  [190, 18, 60],
+      'depth-6':  [14, 116, 144],
+      'depth-7':  [194, 65, 12],
+      'depth-8':  [190, 24, 93],
+      'depth-9':  [77, 124, 15],
+      'depth-10': [67, 56, 202],
+      'depth-11': [15, 118, 110],
+      'branch':   [100, 100, 100]
+    };
+
+    // 7. Render Logic
+    let currentY = padding + fontSize;
+
+    lines.forEach(lineHtml => {
+      const lineContainer = document.createElement('div');
+      lineContainer.innerHTML = lineHtml;
+      let currentX = padding;
+
+      // Iterate through spans and text pieces
+      const processNode = (node) => {
+        const textToRender = cleanText(node.textContent);
+        if (node.nodeType === Node.TEXT_NODE) {
+          pdf.setTextColor(150, 150, 150); // Default grey for raw text
+          pdf.text(textToRender, currentX, currentY);
+          currentX += textToRender.length * charWidth;
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          // Determine color based on classes
+          let color = [100, 100, 100]; // Default branch grey
+          for (const [cls, rgb] of Object.entries(colorMap)) {
+            if (node.classList.contains(cls)) {
+              color = rgb;
+              break;
+            }
+          }
+          
+          pdf.setTextColor(color[0], color[1], color[2]);
+          pdf.text(textToRender, currentX, currentY);
+          
+          // Move cursor. Since it's monospaced, we just count chars.
+          currentX += textToRender.length * charWidth;
+        }
+      };
+
+      // Flatten structure to process in order (since branch-wrap might nest)
+      const walk = (n) => {
+        if (n.classList && n.classList.contains('node-text')) {
+          processNode(n); // Process as a single unit
+          return;
+        }
+        if (n.childNodes.length > 0) {
+          n.childNodes.forEach(child => walk(child));
+        } else {
+          processNode(n);
+        }
+      };
+
+      walk(lineContainer);
+      currentY += lineHeight;
+    });
+
+    pdf.save(`${rootLabel.toLowerCase().replace(/\s+/g, '-')}-${Date.now()}.pdf`);
+    this.notifyUser("PDF Exported (Vector)");
   },
 
   refreshStatistics() {
@@ -351,6 +544,7 @@ const UIController = {
     document.getElementById('btn-export-json').onclick = () => this.exportToJsonAsync();
     document.getElementById('btn-export-md').onclick = () => this.exportToMarkdownAsync();
     document.getElementById('btn-export-mmd').onclick = () => this.exportToMermaidAsync();
+    document.getElementById('btn-export-pdf').onclick = () => this.exportToPdfAsync();
     document.getElementById('btn-import').onclick = () => this.handleImportRequest();
     document.getElementById('btn-shot').onclick = () => this.handleScreenshotRequest();
     document.getElementById('btn-export-radial').onclick = () => this.handleRadialExport();
@@ -390,8 +584,17 @@ const UIController = {
       const reader = new FileReader();
       reader.onload = (ev) => {
         try {
-          const data = JSON.parse(ev.target.result);
-          app.nodes = Array.isArray(data) ? data : [data];
+          const imported = JSON.parse(ev.target.result);
+          
+          if (imported.data && Array.isArray(imported.data)) {
+            // Full state format
+            app.nodes = imported.data;
+            if (imported.counter) app.idCounter = imported.counter;
+          } else {
+            // Raw array format
+            app.nodes = Array.isArray(imported) ? imported : [imported];
+          }
+
           app.synchronizeIdCounter();
           app.persistStateToStorage();
           this.renderApplication();
@@ -560,7 +763,14 @@ const UIController = {
       e.dataTransfer.dropEffect = 'move';
       
       const el = e.target.closest('.node-text');
+      
+      // Clear previous drop target
+      this.els.ascii.querySelectorAll('.drop-target').forEach(n => {
+        if (n !== el) n.classList.remove('drop-target');
+      });
+
       if (el && el.dataset.id !== this.dragNodeId) {
+        el.classList.add('drop-target');
         if (this.previewTargetId !== el.dataset.id) {
           this.previewTargetId = el.dataset.id;
           this.renderTreePreview(this.previewTargetId, app.findNodeById(this.dragNodeId));
@@ -575,6 +785,8 @@ const UIController = {
     this.els.ascii.addEventListener('drop', (e) => {
       e.preventDefault();
       const el = e.target.closest('.node-text');
+      if (el) el.classList.remove('drop-target');
+      
       if (el && this.dragNodeId && this.dragNodeId !== el.dataset.id) {
         app.relocateNodeSubtree(this.dragNodeId, el.dataset.id);
       }
