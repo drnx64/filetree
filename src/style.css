@@ -138,16 +138,31 @@ section#canvas {
 }
 
 .viewport {
-  flex: 1; overflow: auto; padding: 4rem; display: flex; justify-content: center;
-  align-items: flex-start; scroll-behavior: smooth;
+  flex: 1; 
+  overflow: auto; 
+  padding: 6rem; 
+  display: flex; 
+  justify-content: center; 
+  align-items: flex-start; 
+  scroll-behavior: smooth;
   position: relative;
+  min-height: 0;
 }
 
 #ascii-render {
-  background: #111111; padding: 4rem; border-radius: 4px;
-  border: 1px solid var(--border); white-space: pre; line-height: 1.6;
-  font-size: 0.95rem; color: #999; box-shadow: 0 40px 100px rgba(0,0,0,0.8);
-  min-width: min-content; position: relative;
+  background: #111111; 
+  padding: 5rem 6rem; 
+  border-radius: 8px;
+  border: 1px solid var(--border); 
+  white-space: pre; 
+  line-height: 1.7;
+  font-size: 1rem; 
+  color: #999; 
+  box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+  min-width: 600px;
+  width: max-content;
+  position: relative;
+  flex-shrink: 0; /* Prevent collapsing in flex container */
 }
 
 /* Floating Preview Controls - Fixed Layout */

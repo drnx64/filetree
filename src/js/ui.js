@@ -411,52 +411,51 @@ const UIController = {
       const lineContainer = document.createElement('div');
       lineContainer.innerHTML = lineHtml;
       let currentX = padding;
+      let maxLineHeightIncrease = 0;
 
       // Iterate through spans and text pieces
       const processNode = (node) => {
         const textToRender = cleanText(node.textContent);
+        const maxWidth = pdfWidth - currentX - padding;
+
         if (node.nodeType === Node.TEXT_NODE) {
-          pdf.setTextColor(150, 150, 150); // Default grey for raw text
-          pdf.text(textToRender, currentX, currentY);
+          pdf.setTextColor(150, 150, 150);
+          const wrapped = pdf.splitTextToSize(textToRender, maxWidth);
+          pdf.text(wrapped, currentX, currentY);
+          maxLineHeightIncrease = Math.max(maxLineHeightIncrease, (wrapped.length - 1) * lineHeight);
           currentX += textToRender.length * charWidth;
         } else if (node.nodeType === Node.ELEMENT_NODE) {
-          // Determine color based on classes
-          let color = [100, 100, 100]; // Default branch grey
+          let color = [100, 100, 100];
           for (const [cls, rgb] of Object.entries(colorMap)) {
-            if (node.classList.contains(cls)) {
-              color = rgb;
-              break;
-            }
+            if (node.classList.contains(cls)) { color = rgb; break; }
+          }
+          pdf.setTextColor(color[0], color[1], color[2]);
+
+          if (node.classList.contains('node-text') || node.classList.contains('text-muted')) {
+            // Apply word wrap for labels and meanings
+            const wrapped = pdf.splitTextToSize(textToRender, maxWidth);
+            pdf.text(wrapped, currentX, currentY);
+            maxLineHeightIncrease = Math.max(maxLineHeightIncrease, (wrapped.length - 1) * lineHeight);
+          } else {
+            // No-wrap for connectors/branches
+            pdf.text(textToRender, currentX, currentY);
           }
           
-          pdf.setTextColor(color[0], color[1], color[2]);
-          // Important: explicitly set no-wrap behavior by using raw text with fixed char spacing
-          pdf.text(textToRender, currentX, currentY, { charSpace: 0 });
-          
-          // Move cursor. Since it's monospaced, we just count chars.
           currentX += textToRender.length * charWidth;
         }
       };
 
-      // Flatten structure to process in order
       const walk = (n) => {
-        if (n.nodeType === Node.TEXT_NODE) {
-          processNode(n);
-          return;
-        }
+        if (n.nodeType === Node.TEXT_NODE) { processNode(n); return; }
         if (n.classList && (n.classList.contains('node-text') || n.classList.contains('branch') || n.classList.contains('text-muted'))) {
-          processNode(n);
-          return;
+          processNode(n); return;
         }
-        if (n.childNodes.length > 0) {
-          Array.from(n.childNodes).forEach(child => walk(child));
-        } else {
-          processNode(n);
-        }
+        if (n.childNodes.length > 0) { Array.from(n.childNodes).forEach(child => walk(child)); }
+        else { processNode(n); }
       };
 
       walk(lineContainer);
-      currentY += lineHeight;
+      currentY += lineHeight + maxLineHeightIncrease;
     });
 
     pdf.save(`${rootLabel.toLowerCase().replace(/\s+/g, '-')}-${Date.now()}.pdf`);
