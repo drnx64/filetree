@@ -287,7 +287,10 @@ const UIController = {
     // Connector: Belongs to the current node
     const connector = isRoot ? '' : (isActuallyLast ? '└─ ' : '├─ ');
 
-    return `<span class="branch-wrap">${prefixHtml}<span class="branch ${colorClass}">${connector}</span></span><span class="${rootClass} ${highlightClass} ${draggingClass} ${dropTargetClass} ${colorClass} node-text" data-id="${node.id}" draggable="true">${labelDisplay}</span>\n`;
+    // Hidden meaning for PDF export extraction
+    const hiddenMeaning = node.meaning ? `<span class="hidden-meaning" style="display:none">${this.escapeHtml(node.meaning)}</span>` : '';
+
+    return `<span class="branch-wrap">${prefixHtml}<span class="branch ${colorClass}">${connector}</span></span><span class="${rootClass} ${highlightClass} ${draggingClass} ${dropTargetClass} ${colorClass} node-text" data-id="${node.id}" draggable="true">${labelDisplay}${hiddenMeaning}</span>\n`;
   },
 
   // ── EXPORT SPECIALISTS ──
@@ -323,135 +326,124 @@ const UIController = {
   },
 
   exportToPdfAsync() {
-    this.notifyUser("Generating Vector PDF...");
+    this.notifyUser("Generating Deep-Scan PDF...");
     const { jsPDF } = window.jspdf;
     
-    // 0. Metadata extraction
     const rootLabel = app.nodes[0] ? app.nodes[0].label : "Architecture";
-
-    // 1. Preparation & Layout constants
     const fontSize = 10;
     const lineHeight = fontSize * 1.2;
-    const charWidth = fontSize * 0.6; // Courier is roughly 0.6 of font size in width
+    const charWidth = fontSize * 0.6;
     const padding = 40;
+    const pdfWidth = 1200;
 
-    // 2. Clone the render to parse safely without affecting UI
     const source = this.els.ascii;
     const lines = source.innerHTML.split('\n').filter(l => l.trim().length > 0);
     
-    // Character Replacement Map for Standard Courier compatibility
-    const charMap = {
-      '├': '|-',
-      '└': '|_',
-      '─': '-',
-      '│': '|'
-    };
-
+    const charMap = { '├': '|-', '└': '|_', '─': '-', '│': '|' };
     const cleanText = (txt) => {
       let result = txt;
-      for (const [key, val] of Object.entries(charMap)) {
-        result = result.split(key).join(val);
-      }
+      for (const [key, val] of Object.entries(charMap)) result = result.split(key).join(val);
       return result;
     };
 
-    // Calculate PDF dimensions (Fixed width, dynamic height)
-    const pdfWidth = 1200; 
-    // Initial estimation, will be corrected during rendering if needed
-    const pdfHeight = (lines.length * lineHeight * 2) + (padding * 2);
-
-    const pdf = new jsPDF({
-      orientation: 'l',
-      unit: 'pt',
-      format: [pdfWidth, pdfHeight]
-    });
-
-    // 3. Set Properties
-    pdf.setProperties({
-      title: rootLabel,
-      subject: 'Architecture Export',
-      author: 'Tree Architect'
-    });
-
-    // 4. Draw Background (White)
-    pdf.setFillColor(255, 255, 255);
-    pdf.rect(0, 0, pdfWidth, pdfHeight, 'F');
-
-    // 5. Setup Font
-    pdf.setFont("courier", "bold");
-    pdf.setFontSize(fontSize);
-
-    // 6. Color Mapping (Darker for White Background)
     const colorMap = {
-      'depth-0':  [20, 20, 20],
-      'depth-1':  [180, 83, 9],
-      'depth-2':  [4, 120, 87],
-      'depth-3':  [29, 78, 216],
-      'depth-4':  [109, 40, 217],
-      'depth-5':  [190, 18, 60],
-      'depth-6':  [14, 116, 144],
-      'depth-7':  [194, 65, 12],
-      'depth-8':  [190, 24, 93],
-      'depth-9':  [77, 124, 15],
-      'depth-10': [67, 56, 202],
-      'depth-11': [15, 118, 110],
-      'branch':   [100, 100, 100]
+      'depth-0': [20, 20, 20], 'depth-1': [180, 83, 9], 'depth-2': [4, 120, 87],
+      'depth-3': [29, 78, 216], 'depth-4': [109, 40, 217], 'depth-5': [190, 18, 60],
+      'depth-6': [14, 116, 144], 'depth-7': [194, 65, 12], 'depth-8': [190, 24, 93],
+      'depth-9': [77, 124, 15], 'depth-10': [67, 56, 202], 'depth-11': [15, 118, 110],
+      'branch': [100, 100, 100]
     };
 
-    // 7. Render Logic
-    let currentY = padding + fontSize;
+    // --- PHASE 1: Pre-calculate wrapped structure and total height ---
+    const processedLines = [];
+    let totalLinesNeeded = 0;
 
     lines.forEach(lineHtml => {
-      const lineContainer = document.createElement('div');
-      lineContainer.innerHTML = lineHtml;
+      const container = document.createElement('div');
+      container.innerHTML = lineHtml;
       
-      const prefixEl = lineContainer.querySelector('.branch-wrap');
-      const textEl = lineContainer.querySelector('.node-text');
-      
+      const prefixEl = container.querySelector('.branch-wrap');
+      const textEl = container.querySelector('.node-text');
+      const meaningEl = container.querySelector('.hidden-meaning');
+
       if (!prefixEl || !textEl) return;
 
       const prefixText = cleanText(prefixEl.textContent);
-      const nodeText = cleanText(textEl.textContent);
-      
-      // Calculate wrap prefix: replace last connector |- or |_ with |  or space
-      // This ensures vertical lines continue correctly for multi-line labels
-      const wrapPrefix = prefixText
-        .replace(/\|- $/, '|  ')
-        .replace(/\|_ $/, '   ');
+      const labelText = cleanText(textEl.childNodes[0].textContent); // Text before meaning span
+      const meaningText = meaningEl ? cleanText(meaningEl.textContent) : "";
 
       const textX = padding + (prefixText.length * charWidth);
       const maxWidth = pdfWidth - textX - padding;
-      const wrappedLines = pdf.splitTextToSize(nodeText, maxWidth);
 
-      // A. Draw first line (Prefix + First chunk of text)
-      pdf.setTextColor(100, 100, 100);
-      pdf.text(prefixText, padding, currentY);
+      // Wrap label
+      const tempPdf = new jsPDF();
+      tempPdf.setFont("courier", "bold");
+      tempPdf.setFontSize(fontSize);
+      const wrappedLabels = tempPdf.splitTextToSize(labelText, maxWidth);
       
-      let nodeColor = [100, 100, 100];
-      for (const [cls, rgb] of Object.entries(colorMap)) {
-        if (textEl.classList.contains(cls)) { nodeColor = rgb; break; }
-      }
-      pdf.setTextColor(nodeColor[0], nodeColor[1], nodeColor[2]);
-      pdf.text(wrappedLines[0], textX, currentY);
-
-      // B. Draw subsequent wrapped lines
-      for (let i = 1; i < wrappedLines.length; i++) {
-        currentY += lineHeight;
-        
-        // Repeated Prefix (Structural lines)
-        pdf.setTextColor(100, 100, 100);
-        pdf.text(wrapPrefix, padding, currentY);
-        
-        // Wrapped Text chunk
-        pdf.setTextColor(nodeColor[0], nodeColor[1], nodeColor[2]);
-        pdf.text(wrappedLines[i], textX, currentY);
+      // Wrap meaning
+      let wrappedMeanings = [];
+      if (meaningText) {
+        wrappedMeanings = tempPdf.splitTextToSize(`(${meaningText})`, maxWidth);
       }
 
-      currentY += lineHeight;
+      processedLines.push({
+        prefix: prefixText,
+        wrapPrefix: prefixText.replace(/\|- $/, '|  ').replace(/\|_ $/, '   '),
+        labelLines: wrappedLabels,
+        meaningLines: wrappedMeanings,
+        colorClass: Array.from(textEl.classList).find(c => c.startsWith('depth-')) || 'branch'
+      });
+
+      totalLinesNeeded += wrappedLabels.length + wrappedMeanings.length + 0.5; // +0.5 for spacing between nodes
     });
 
-    pdf.save(`${rootLabel.toLowerCase().replace(/\s+/g, '-')}-${Date.now()}.pdf`);
-    this.notifyUser("PDF Exported (Vector)");
+    const pdfHeight = (totalLinesNeeded * lineHeight) + (padding * 2);
+
+    // --- PHASE 2: Render ---
+    const pdf = new jsPDF({ orientation: 'l', unit: 'pt', format: [pdfWidth, pdfHeight] });
+    pdf.setProperties({ title: rootLabel });
+    pdf.setFillColor(255, 255, 255);
+    pdf.rect(0, 0, pdfWidth, pdfHeight, 'F');
+    pdf.setFont("courier", "bold");
+    pdf.setFontSize(fontSize);
+
+    let currentY = padding + fontSize;
+
+    processedLines.forEach(line => {
+      const nodeColor = colorMap[line.colorClass] || [100, 100, 100];
+      const textX = padding + (line.prefix.length * charWidth);
+
+      // 1. Draw Label
+      pdf.setTextColor(100, 100, 100);
+      pdf.text(line.prefix, padding, currentY);
+      pdf.setTextColor(nodeColor[0], nodeColor[1], nodeColor[2]);
+      pdf.text(line.labelLines[0], textX, currentY);
+
+      for (let i = 1; i < line.labelLines.length; i++) {
+        currentY += lineHeight;
+        pdf.setTextColor(100, 100, 100);
+        pdf.text(line.wrapPrefix, padding, currentY);
+        pdf.setTextColor(nodeColor[0], nodeColor[1], nodeColor[2]);
+        pdf.text(line.labelLines[i], textX, currentY);
+      }
+
+      // 2. Draw Meaning (if exists)
+      if (line.meaningLines.length > 0) {
+        line.meaningLines.forEach(mLine => {
+          currentY += lineHeight;
+          pdf.setTextColor(100, 100, 100);
+          pdf.text(line.wrapPrefix, padding, currentY);
+          pdf.setTextColor(150, 150, 150); // Muted grey for meaning
+          pdf.text(mLine, textX, currentY);
+        });
+      }
+
+      currentY += lineHeight * 1.5; // Gap between nodes
+    });
+
+    pdf.save(`${rootLabel.toLowerCase().replace(/\s+/g, '-')}-deep.pdf`);
+    this.notifyUser("Deep-Scan PDF Exported");
   },
 
   refreshStatistics() {
